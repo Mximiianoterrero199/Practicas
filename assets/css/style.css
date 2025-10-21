@@ -1,0 +1,83 @@
+:root{
+  /* Azul Francia palette */
+  --efi-primary:#0033A0; /* Azul Francia */
+  --efi-primary-600:#002b86;
+  --efi-primary-700:#00246f;
+  --efi-secondary:#00A3FF; /* acento celeste */
+  --efi-dark:#0b1220;
+  /* Bootstrap override */
+  --bs-primary: var(--efi-primary);
+  --bs-primary-rgb: 0,51,160;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(0,51,160,.06), transparent 60%),
+              radial-gradient(1000px 500px at 110% 10%, rgba(0,163,255,.06), transparent 60%);
+  color:#1d2a3b;
+  line-height:1.6;
+}
+.navbar-brand{letter-spacing:.5px}
+.navbar{transition:all .3s ease}
+.navbar.scrolled{backdrop-filter:saturate(1.1) blur(6px); background-color:rgba(11,18,32,.75)!important; box-shadow:0 6px 20px rgba(0,0,0,.2)}
+
+header .lead{opacity:.9}
+header.bg-gradient{position:relative;overflow:hidden; background: linear-gradient(135deg, var(--efi-primary) 0%, var(--efi-primary-700) 100%) !important}
+header.bg-gradient::after{content:"";position:absolute;inset:0;background:conic-gradient(from 180deg at 50% 50%, rgba(255,255,255,.08), transparent 30%, rgba(255,255,255,.08) 60%, transparent 100%);animation:spin 24s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+#sponsors img{object-fit:cover;height:120px;width:100%;filter:grayscale(100%) contrast(1.1);opacity:.9;transition:all .35s ease;border-radius:10px;border:1px solid rgba(0,51,160,.08)}
+#sponsors img:hover{filter:none;opacity:1;transform:translateY(-3px) scale(1.02);box-shadow:0 10px 24px rgba(0,51,160,.25)}
+
+.btn{transition:transform .15s ease, box-shadow .25s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background-color:var(--efi-primary); border-color:var(--efi-primary); box-shadow:0 8px 20px rgba(0,51,160,.35)}
+.btn-primary:hover{background-color:var(--efi-primary-600); border-color:var(--efi-primary-600); box-shadow:0 12px 28px rgba(0,51,160,.45)}
+.btn-outline-primary{color:var(--efi-primary); border-color:var(--efi-primary)}
+.btn-outline-primary:hover{background-color:var(--efi-primary); border-color:var(--efi-primary)}
+.btn-primary:focus, .btn-outline-primary:focus{box-shadow:0 0 0 .25rem rgba(0,51,160,.25)}
+.btn-outline-light:hover{color:var(--efi-primary)!important}
+
+/* Bootstrap utility overrides */
+.bg-primary{background-color:var(--efi-primary)!important}
+.text-primary{color:var(--efi-primary)!important}
+.border-primary{border-color:var(--efi-primary)!important}
+.link-primary{color:var(--efi-primary)!important}
+.link-primary:hover{color:var(--efi-primary-600)!important}
+
+/* Form focus color */
+.form-control:focus, .form-select:focus{border-color:var(--efi-primary); box-shadow:0 0 0 .2rem rgba(0,51,160,.15)}
+
+/* Nav pills/links active */
+.nav-pills .nav-link.active, .nav-pills .show>.nav-link{background-color:var(--efi-primary)}
+
+/* Typography */
+h1,h2,h3{color:#1d2a3b; font-weight:700}
+.accent{color:var(--efi-primary)}
+a{color:var(--efi-primary);} 
+a:hover{color:var(--efi-primary-600);} 
+
+/* Heading underline */
+.heading-underline{position:relative; display:inline-block}
+.heading-underline:after{content:""; display:block; width:64px; height:3px; margin-top:8px; background:linear-gradient(90deg, var(--efi-secondary), var(--efi-primary)); border-radius:2px}
+
+/* Sections spacing & separators */
+section{scroll-margin-top:80px}
+.section-divider{height:1px;background:linear-gradient(90deg, rgba(0,51,160,.0), rgba(0,51,160,.2), rgba(0,51,160,.0));}
+.section-alt{background:#f7f9ff}
+
+footer a{transition:color .2s ease}
+footer a:hover{color:#fff}
+
+/* Reveal on scroll */
+.reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
+.reveal.show{opacity:1; transform:none}
+
+/* Cards hover lift */
+.card{transition:transform .25s ease, box-shadow .25s ease}
+.card:hover{transform:translateY(-3px); box-shadow:0 12px 30px rgba(0,0,0,.12)}
+
+/* Fancy underline for nav links */
+.navbar .nav-link{position:relative}
+.navbar .nav-link::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:2px;background:linear-gradient(90deg,var(--efi-primary),var(--efi-secondary));transition:right .25s ease}
+.navbar .nav-link:hover::after{right:0}
